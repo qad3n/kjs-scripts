@@ -6,6 +6,9 @@ https://github.com/qad3n/KJSScripts
 
 PLEASE CREDIT ME IF YOU USE THIS SCRIPT IN YOUR MODPACK
 
+FIXES: 
+- https://github.com/embeddedt/ModernFix/issues/400 
+
 (WRITTEN FOR MINECRAFT 1.20.1)
 
 THIS IS A CLIENT SCRIPT
