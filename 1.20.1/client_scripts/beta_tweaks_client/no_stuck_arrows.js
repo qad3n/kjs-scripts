@@ -9,24 +9,23 @@ Removes the visibility of arrows stuck in players
 */
 ////////////////////////////////////////////////////////////////////////
 
-(() =>
+PlayerEvents.tick(event =>
 {
-	const PlayerTickEvent = Java.loadClass("net.minecraftforge.event.TickEvent$PlayerTickEvent")
-	const Phase = Java.loadClass("net.minecraftforge.event.TickEvent$Phase")
-	
-	NativeEvents.onEvent(PlayerTickEvent, event =>
-	{
-		if (!event || event.phase !== Phase.END)
-			return
-			
-		const player = event.player
-		if (!player)
-			return
-			
-		if (player.setArrowCount)
-			player.setArrowCount(0)
-			
-		if (player.setStingerCount)
-			player.setStingerCount(0)
-	})
-})()
+	const player = event.player
+	if (!player)
+		return
+		
+	if (!player.getArrowCount 
+		|| !player.setArrowCount 
+		|| !player.getStingerCount 
+		|| !player.setStingerCount)
+		return
+		
+	const arrows = player.getArrowCount()
+	if (arrows > 0)
+		player.setArrowCount(0)
+		
+	const stingers = player.getStingerCount()
+	if (stingers > 0)
+		player.setStingerCount(0)
+})

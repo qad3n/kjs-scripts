@@ -8,7 +8,6 @@ This disables the chat in singleplayer unless it is open to LAN or cheats are en
 - EventsJS
 */
 ////////////////////////////////////////////////////////////////////////
-
 (() =>
 {
 	const Minecraft = Java.loadClass("net.minecraft.client.Minecraft")
@@ -24,40 +23,28 @@ This disables the chat in singleplayer unless it is open to LAN or cheats are en
 			
 		if (typeof server.isPublished === "function")
 			return server.isPublished()
-			
 		if (typeof server.getServerPort === "function")
 			return server.getServerPort() > 0
 			
-		if (typeof server.getPort === "function")
-			return server.getPort() > 0
-			
-		try
-		{
-			const lanPortField = server.getClass().getDeclaredField("lanPort")
-			lanPortField.setAccessible(true)
-			return lanPortField.getInt(server) > 0
-		}
-		catch (e) { return false }
+		return false
 	}
 	
 	NativeEvents.onEvent(ScreenOpeningEvent, event =>
 	{
 		const screen = event.getScreen()
-		if (!(screen instanceof ChatScreen))
+		if (!(screen instanceof ChatScreen) || !mc.hasSingleplayerServer())
 			return
 			
-		if (!mc || !mc.hasSingleplayerServer())
-			return
-			
+		const player = mc.player
 		const server = mc.getSingleplayerServer()
-		if (!server || !mc.player)
+		if (!server || !player)
 			return
 			
 		if (isOpenToLAN(server))
 			return
 			
 		const playerList = server.getPlayerList()
-		if (playerList && playerList.isOp(mc.player.getGameProfile()))
+		if (playerList && playerList.isOp(player.getGameProfile()))
 			return
 			
 		event.setCanceled(true)

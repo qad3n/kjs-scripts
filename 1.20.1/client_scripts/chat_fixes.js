@@ -2,6 +2,8 @@
 /*
 - https://github.com/qad3n/kjs-scripts
 
+Fixes blnk message spam from mods
+
 [THIS SCRIPT REQUIRES]:
 - EventsJS
 */
@@ -9,37 +11,8 @@
 
 (() =>
 {
-	/* The ChatBoost mod has an option to not save the log but it doesn't work (of course)
-	This just clears the chat on world join, as Vanilla minecraft does */
-	
-	const Minecraft = Java.loadClass("net.minecraft.client.Minecraft")
-	const mc = Minecraft.getInstance()
-	
-	const LoggingInEvent = Java.loadClass("net.minecraftforge.client.event.ClientPlayerNetworkEvent$LoggingIn")
-	
 	const ClientChatReceivedEvent = Java.loadClass("net.minecraftforge.client.event.ClientChatReceivedEvent")
-	
-	NativeEvents.onEvent(LoggingInEvent, event =>
-	{
-		if (mc == null)
-			return
-			
-		mc.execute(() =>
-		{
-			if (mc.gui == null)
-				return
-				
-			const chat = mc.gui.getChat()
-			if (chat == null)
-				return
-				
-			chat.clearMessages(true)
-		})
-	})
-	
-	////////////////////////////////////////////////////////////////////////
-	
-	// This detects and prevents blank messages from being sent
+	const ClientPlayerLoggedInEvent = Java.loadClass("net.minecraftforge.client.event.ClientPlayerNetworkEvent$LoggingIn")
 	
 	NativeEvents.onEvent(ClientChatReceivedEvent, event =>
 	{

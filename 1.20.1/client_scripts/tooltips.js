@@ -1,79 +1,128 @@
-/*---------------------------------------------------------
+////////////////////////////////////////////////////////////////////////
+/*
+- https://github.com/qad3n/kjs-scripts
 
-@ qad3n | https://github.com/qad3n
+A better item NBT viewer & tooltip system that
+allows you to define custom tooltips for any item
 
-https://github.com/qad3n/KJSScripts
+By default all vanilla colors and tooltips are wiped clean
 
-PLEASE CREDIT ME IF YOU USE THIS SCRIPT IN YOUR MODPACK
+Tooltips are visible when holding the shift key
 
-FIXES: 
+FIXES TOOLTIP DUPLICATION BUG: 
 - https://github.com/embeddedt/ModernFix/issues/400 
 
-(WRITTEN FOR MINECRAFT 1.20.1)
+[THIS SCRIPT REQUIRES]:
+- server_scripts/obliterator.js
+- startup_scripts/removed_content.js
+- startup_scripts/globals/helpers.js
+*/
+////////////////////////////////////////////////////////////////////////
 
-THIS IS A CLIENT SCRIPT
-
----------------------------------------------------------*/
-
-// Custom item tooltip script (WRITTEN FOR MINECRAFT 1.20.1)
-
-const ITEMS =
-[
-	// Examples: (uncomment and reload to view)
+(() =>
+{
+	const MATH = global.MATH
+	const HELPERS = global.HELPERS
 	
-	// { ID: "minecraft:stone",  description: "line one" },
-	// { ID: "minecraft:dirt",  description: ["line one", "line two", "line three"] },	
-]
-
-// Seems to fix issues with optimization mods duplicating tooltips
-// (ModernFix)
-const dedupe = (text, s) =>
-{
-	for (let i = 1; i < text.size(); i++)
-		if ((text.get(i)?.string ?? "") === s)
-			return
-			
-	text.add(Text.gray(s))
-}
-
-ItemEvents.tooltip(event =>
-{
-	event.addAdvanced(Ingredient.all, (item, advanced, text) =>
+	// Regex supported
+	const TOOLTIPS =
+	[
+		// Examples:
+		// Description array has no line limit
+		//{ ID: "minecraft:iron_door", description: "Opens only when powered" }
+		//{ ID: "minecraft:ender_pearl", description: ["Teleports hit entity randomly nearby", "Pulls nearby entities on land" ] }
+		//{ ID: /_chalk/, description: "Draws markers on blocks" }
+	]
+	
+	const NAME_COLORS =
+	[
+		// Examples:
+		//{ ID: "minecraft:enchanted_golden_apple", colorMethod: "lightPurple", italic: false }
+		//{ ID: "twilightforest:mazebreaker_pickaxe", colorMethod: "aqua", italic: false }
+	]
+	
+	const Screen = Java.loadClass("net.minecraft.client.gui.screens.Screen")
+	
+	const IGNORE_TERMS = 
+	[ 
+		// Useful if anything particular renders info in a tooltip like disc names
+		/disc/
+	]
+	
+	function isIgnored(item)
 	{
-		// Wipes all existing formatting
-		const raw = text.get(0).string
-		text.set(0, Text.of(raw).white().italic(false))
-		
-		// Wipes all existing tooltips
-		for (let i = text.size() - 1; i >= 1; i--)
-			text.remove(i)
-		
-		// Rebuilds debug tooltips info + NBT data
+		const stringID = String(item.id)
+		return HELPERS.matchesAnyTerm(stringID, IGNORE_TERMS)
+	}
+	
+	ItemEvents.tooltip(tooltips =>
+	{
+		tooltips.addAdvanced(Ingredient.all, (item, advanced, text) =>
 		{
+			const ignore = isIgnored(item)
+			let start = MATH.startIndex(ignore)
+			
+			if (!ignore)
+				text.set(0, Text.of(text.get(0).string).white().italic(false))
+				
+			HELPERS.pruneTextFrom(text, start, MATH.lastIndex(text.size()))
+			
 			if (!advanced)
 				return
 				
-			text.add(Text.gray(item.id))
-			
-			if (!item.nbt)
-				return
+			if (item.maxDamage > 0)
+			{
+				const durLine = MATH.durabilityLine(item.maxDamage, item.damageValue || 0)
+				if (durLine)
+					text.add(Text.gray(durLine))
+			}
 				
-			text.add(Text.of("NBT: ").append(Text.prettyPrintNbt(item.nbt)))
-		}
-	})
-	
-	// Build custom tooltips
-	ITEMS.forEach(obj =>
-	{
-		event.addAdvanced(obj.ID, (item, advanced, text) =>
+			text.add(Text.darkGray(item.id))
+			if (item.nbt)
+			{
+				if (Screen.hasAltDown && Screen.hasAltDown())
+					text.add(Text.of("NBT: ").append(Text.prettyPrintNbt(item.nbt)))
+				else
+					text.add(Text.darkGray("NBT: (hold ALT)"))
+			}
+		})
+		
+		NAME_COLORS.forEach(obj =>
 		{
-			if (!event.shift)
-				return
+			tooltips.addAdvanced(obj.ID, (item, advanced, text) =>
+			{
+				let styled = Text.of(text.get(0).string)[obj.colorMethod]()
+				if (!obj.italic)
+					styled = styled.italic(false)
+					
+				text.set(0, styled)
+			})
+		})
+		
+		tooltips.addAdvanced(Ingredient.of(global.REMOVED), (item, advanced, text) =>
+		{
+			if (!advanced)
+				text.clear()
 				
-			const lines = Array.isArray(obj.description) ? obj.description : String(obj.description).split("\n")
-			
-			for (let i = 0; i < lines.length; i++)
-				dedupe(text, lines[i])
+			text.add(Text.of("REMOVED ITEM").red().italic(false))
+		})
+		
+		TOOLTIPS.forEach(obj =>
+		{
+			tooltips.addAdvanced(obj.ID, (item, advanced, text) =>
+			{
+				if (!tooltips.shift)
+					return
+					
+				let start = MATH.startIndex(isIgnored(item))
+				
+				const lines = HELPERS.asLines(obj.description)
+				for (let i = 0; i < lines.length; i++)
+				{
+					HELPERS.deDupeTooltip(text, lines[i], start)
+					start++
+				}
+			})
 		})
 	})
-})
+})()

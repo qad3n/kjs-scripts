@@ -18,15 +18,11 @@ Removes crawling & swimming stances
 	
 	NativeEvents.onEvent(PlayerTickEvent, event =>
 	{
-		if (!event || event.phase !== Phase.END)
+		if (event.phase !== Phase.END)
 			return
 			
 		const player = event.player
 		if (!player)
-			return
-			
-		const level = player.level
-		if (!level || !level.isClientSide)
 			return
 			
 		if (player.getPose() !== Pose.SWIMMING)

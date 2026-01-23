@@ -7,35 +7,28 @@ Hides items from the REI menu & works in conjunction with the obliterator script
 [THIS SCRIPT REQUIRES]:
 - RoughlyEnoughItems
 - server_scripts/obliterator.js
-- startup_scripts/removed_content
+- startup_scripts/removed_content.js
 */
 ////////////////////////////////////////////////////////////////////////
 
 (() =>
 {
-	const HIDE_ITEMS =
+	// Regex supported
+	const HIDE_NBT_ITEMS =
 	[
-		"minecraft:white_banner",
-		"minecraft:black_banner",
-		
-		"usefulbackpacks:backpack_small",
-		
-		"computercraft:turtle_normal",
-		"computercraft:turtle_advanced",
-		"computercraft:pocket_computer_normal",
-		"computercraft:pocket_computer_advanced",
-		
-		"xercapaint:item_pallete"
+		// Example: Can hide "Ominous Banner" without hiding "White Banner"
+		//"minecraft:white_banner"
 	]
 	
 	REIEvents.hide("item", event =>
 	{
-		global.REMOVED.forEach(item => event.hide(item))
+		event.hide(Ingredient.of(global.REMOVED))
 		
-		event.hide(Ingredient.customNBT(Ingredient.of(HIDE_ITEMS), nbt => Object.keys(nbt).length > 0))
+		event.hide(Ingredient.customNBT(Ingredient.of(HIDE_NBT_ITEMS), nbt => Object.keys(nbt).length > 0))
 		
-		// Exception for the way disk drive colors are handled in ComputerCraft
-		event.hide(Ingredient	.customNBT(Ingredient.of("computercraft:disk"), nbt => nbt.Color !== 15790320))
+		// Example for manual intervention:
+		// Exception for the way disk drive colors are handled in ComputerCraft, hiding all colors but the base
+		// event.hide(Ingredient.customNBT(Ingredient.of("computercraft:disk"), nbt => nbt.Color !== 15790320))
 	})
 	
 	REIEvents.hide("fluid", event => { global.FLUIDS.forEach(fluid => event.hide(fluid)) })
