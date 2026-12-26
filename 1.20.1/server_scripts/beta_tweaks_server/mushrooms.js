@@ -1,14 +1,4 @@
-//////////////////////////////////////////////////////////////////////
-/*
-- https://github.com/qad3n/kjs-scripts
-
-Recreates old behaviours where mushrooms could be placed at any light
-on dirt, grass blocks, stone, and mycelium
-
-[THIS SCRIPT REQUIRES]:
-- EventsJS
-*/
-////////////////////////////////////////////////////////////////////////
+// requires EventsJS
 
 (() =>
 {
@@ -84,7 +74,6 @@ on dirt, grass blocks, stone, and mycelium
 			
 		level.setBlock(placePos, mushroomBlock.defaultBlockState(), 3)
 		
-		//if (!player.isCreative()) // Obsolete, technically
 			stack.shrink(1)
 	})
 })()

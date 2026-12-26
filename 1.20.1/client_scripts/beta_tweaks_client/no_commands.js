@@ -1,13 +1,4 @@
-//////////////////////////////////////////////////////////////////////
-/*
-- https://github.com/qad3n/kjs-scripts
-
-This disables the chat in singleplayer unless it is open to LAN or cheats are enabled
-
-[THIS SCRIPT REQUIRES]:
-- EventsJS
-*/
-////////////////////////////////////////////////////////////////////////
+// requires EventsJS
 (() =>
 {
 	const Minecraft = Java.loadClass("net.minecraft.client.Minecraft")

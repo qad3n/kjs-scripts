@@ -1,13 +1,4 @@
-//////////////////////////////////////////////////////////////////////
-/*
-- https://github.com/qad3n/kjs-scripts
-
-Renders entity ID tags above entities (and behind blocks) when F3 menu is visible
-
-[THIS SCRIPT REQUIRES]:
-- EventsJS
-*/
-////////////////////////////////////////////////////////////////////////
+// requires EventsJS
 
 (() =>
 {

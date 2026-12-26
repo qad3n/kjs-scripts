@@ -1,20 +1,9 @@
-////////////////////////////////////////////////////////////////////////
-/*
-- https://github.com/qad3n/kjs-scripts
-
-Recreates old beta block break timings for functional blocks
-
-[THIS SCRIPT REQUIRES]:
-- EventsJS
-*/
-////////////////////////////////////////////////////////////////////////
+// requires EventsJS
 
 (() =>
 {
 	const BREAK_TIMINGS =
 	{
-		// Example:
-		//"minecraft:furnace": 7
 	}
 	
 	const BreakSpeedEvent = Java.loadClass("net.minecraftforge.event.entity.player.PlayerEvent$BreakSpeed")

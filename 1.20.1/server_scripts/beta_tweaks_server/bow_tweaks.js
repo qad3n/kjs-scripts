@@ -1,14 +1,4 @@
-//////////////////////////////////////////////////////////////////////
-/*
-- https://github.com/qad3n/kjs-scripts
-
-Fixes for modded bows that draw back if using startup_scripts/instant_bow.js
-
-[THIS SCRIPT REQUIRES]:
-- RangedJS
-- startup_scripts/globals/math.js
-*/
-//////////////////////////////////////////////////////////////////////
+// requires RangedJS and math.js
 
 (() =>
 {
@@ -23,7 +13,6 @@ Fixes for modded bows that draw back if using startup_scripts/instant_bow.js
 	const pdKeyStart = "kjsBowHoldStartTick"
 	const pdKeyHolding = "kjsBowHolding"
 	
-	// Matches things like "minecraft:arrow", "mod:ice_arrow", "mod:seeker_arrow", etc.
 	const ARROW_ID_REGEX = /:.*arrow/i
 	
 	ItemEvents.rightClicked(event =>

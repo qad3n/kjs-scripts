@@ -1,14 +1,4 @@
-//////////////////////////////////////////////////////////////////////
-/*
-- https://github.com/qad3n/kjs-scripts
-
-Client-side prevention of offhand interaction via inventory GUI
-Forge 1.20.1 + KubeJS 6
-
-[THIS SCRIPT REQUIRES]:
-- EventsJS
-*/
-//////////////////////////////////////////////////////////////////////
+// requires EventsJS and KubeJS 6
 
 (() =>
 {

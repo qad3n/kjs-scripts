@@ -1,13 +1,4 @@
-////////////////////////////////////////////////////////////////////////
-/*
-- https://github.com/qad3n/kjs-scripts
-
-Renders the crosshair in third-person back view to recreate classic behavior
-
-[THIS SCRIPT REQUIRES]:
-- EventsJS
-*/
-////////////////////////////////////////////////////////////////////////
+// requires EventsJS
 
 (() =>
 {
@@ -38,7 +29,6 @@ Renders the crosshair in third-person back view to recreate classic behavior
 		const size = 15
 		const { x, y } = MATH.centerRect(window.getGuiScaledWidth(), window.getGuiScaledHeight(), size, size)
 		
-		// Not entirely sure the blending works
 		RenderSystem.enableBlend()
 		RenderSystem.defaultBlendFunc()
 		

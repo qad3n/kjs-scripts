@@ -1,13 +1,4 @@
-//////////////////////////////////////////////////////////////////////
-/*
-- https://github.com/qad3n/kjs-scripts
-
-Recreates old behaviour where bows could be fired instantly
-Special modded bows fire instantly but can still be pulled back
-To fix the arrow distance scaling with the pullback of the bow, check server_scripts/bow_tweaks.js
-
-*/
-////////////////////////////////////////////////////////////////////////
+// pairs with bow_tweaks.js
 
 (() =>
 {

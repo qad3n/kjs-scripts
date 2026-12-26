@@ -1,8 +1,4 @@
-// Minecraft 1.20.1 (KubeJS 6.x)
-// Modifies entity loot tables using ServerEvents.entityLootTables.
-//
-// Each "roll" is an independent weighted random pick from the pool.
-// "drop_nothing_chance" is implemented by adding an empty entry with computed weight.
+// requires KubeJS 6
 
 (() =>
 {
@@ -47,8 +43,6 @@
 		}
 	]
 	
-////////////////////////////////////////////////////////////////////////
-
 	ServerEvents.entityLootTables(event =>
 	{
 		ENTITIES.forEach(cfg =>

@@ -1,15 +1,3 @@
-//////////////////////////////////////////////////////////////////////
-/*
-- https://github.com/qad3n/kjs-scripts
-
-(This is the worst code ever but I am still too lazy to figure out a better way of doing it)
-
-Recreates old beta behaviour where stairs would drop the block they
-are comprised of instead of the stair itself
-
-*/
-////////////////////////////////////////////////////////////////////////
-
 (() =>
 {
 	const WOOD_TYPES = [ "oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove", "cherry", "bamboo", "bamboo_mosaic" ]

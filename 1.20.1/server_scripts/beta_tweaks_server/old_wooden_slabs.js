@@ -1,14 +1,4 @@
-//////////////////////////////////////////////////////////////////////
-/*
-- https://github.com/qad3n/kjs-scripts
-
-Recreates old behaviours where wooden slabs acted like stone slabs, were
-mined with pickaxes, and could not be burned
-
-[THIS SCRIPT REQUIRES]:
-- EventsJS
-*/
-////////////////////////////////////////////////////////////////////////
+// requires EventsJS
 
 (() =>
 {
@@ -22,7 +12,7 @@ mined with pickaxes, and could not be burned
 			return
 			
 		const block = BuiltInRegistries.BLOCK.get(rl)
-		Blocks.FIRE.setFlammable(block, 0, 0) // encouragement = 0, flammability = 0
+		Blocks.FIRE.setFlammable(block, 0, 0)
 	}
 	
 	ServerEvents.tags("block", tag =>

@@ -1,51 +1,22 @@
-////////////////////////////////////////////////////////////////////////
-/*
-- https://github.com/qad3n/kjs-scripts
-
-A better item NBT viewer & tooltip system that
-allows you to define custom tooltips for any item
-
-By default all vanilla colors and tooltips are wiped clean
-
-Tooltips are visible when holding the shift key
-
-FIXES TOOLTIP DUPLICATION BUG: 
-- https://github.com/embeddedt/ModernFix/issues/400 
-
-[THIS SCRIPT REQUIRES]:
-- server_scripts/obliterator.js
-- startup_scripts/removed_content.js
-- startup_scripts/globals/helpers.js
-*/
-////////////////////////////////////////////////////////////////////////
+// requires obliterator.js and removed_content.js and helpers.js
 
 (() =>
 {
 	const MATH = global.MATH
 	const HELPERS = global.HELPERS
 	
-	// Regex supported
 	const TOOLTIPS =
 	[
-		// Examples:
-		// Description array has no line limit
-		//{ ID: "minecraft:iron_door", description: "Opens only when powered" }
-		//{ ID: "minecraft:ender_pearl", description: ["Teleports hit entity randomly nearby", "Pulls nearby entities on land" ] }
-		//{ ID: /_chalk/, description: "Draws markers on blocks" }
 	]
 	
 	const NAME_COLORS =
 	[
-		// Examples:
-		//{ ID: "minecraft:enchanted_golden_apple", colorMethod: "lightPurple", italic: false }
-		//{ ID: "twilightforest:mazebreaker_pickaxe", colorMethod: "aqua", italic: false }
 	]
 	
 	const Screen = Java.loadClass("net.minecraft.client.gui.screens.Screen")
 	
 	const IGNORE_TERMS = 
 	[ 
-		// Useful if anything particular renders info in a tooltip like disc names
 		/disc/
 	]
 	
@@ -119,6 +90,7 @@ FIXES TOOLTIP DUPLICATION BUG:
 				const lines = HELPERS.asLines(obj.description)
 				for (let i = 0; i < lines.length; i++)
 				{
+					// works around ModernFix issue 400
 					HELPERS.deDupeTooltip(text, lines[i], start)
 					start++
 				}
