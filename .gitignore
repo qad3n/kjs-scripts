@@ -1,0 +1,5 @@
+*.log
+.env
+.env.*
+.idea/
+.vscode/
