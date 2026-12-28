@@ -1,4 +1,4 @@
-// requires LootJS and EntityJS and AdvancementsJS and removed_content.js
+// require LootJS and EntityJS and AdvancementsJS and removed_content.js
 
 (() =>
 {
@@ -230,7 +230,7 @@
 			global.ACHIEVEMENTS.forEach(path => { achievement.remove("minecraft:" + path) })
 		})
 		
-		// fallback for blocks left in world generation
+		// blocks left in world generation
 		BlockEvents.rightClicked(click =>
 		{
 			const id = click.block.id

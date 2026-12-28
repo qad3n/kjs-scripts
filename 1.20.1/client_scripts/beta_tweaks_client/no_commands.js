@@ -1,4 +1,4 @@
-// requires EventsJS
+// require EventsJS
 (() =>
 {
 	const Minecraft = Java.loadClass("net.minecraft.client.Minecraft")

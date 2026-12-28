@@ -1,4 +1,4 @@
-// requires KubeJS 6
+// require KubeJS 6
 
 (() =>
 {

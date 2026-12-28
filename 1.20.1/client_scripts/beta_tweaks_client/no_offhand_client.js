@@ -1,4 +1,4 @@
-// requires EventsJS and KubeJS 6
+// require EventsJS and KubeJS 6
 
 (() =>
 {

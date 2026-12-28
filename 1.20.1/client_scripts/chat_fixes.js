@@ -1,4 +1,4 @@
-// requires EventsJS
+// require EventsJS
 
 (() =>
 {

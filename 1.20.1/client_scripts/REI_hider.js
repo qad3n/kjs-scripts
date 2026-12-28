@@ -1,4 +1,4 @@
-// requires RoughlyEnoughItems and obliterator.js and removed_content.js
+// require RoughlyEnoughItems and obliterator.js and removed_content.js
 
 (() =>
 {

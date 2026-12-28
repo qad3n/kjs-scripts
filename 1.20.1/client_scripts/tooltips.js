@@ -1,4 +1,4 @@
-// requires obliterator.js and removed_content.js and helpers.js
+// require obliterator.js and removed_content.js and helpers.js
 
 (() =>
 {
@@ -90,7 +90,7 @@
 				const lines = HELPERS.asLines(obj.description)
 				for (let i = 0; i < lines.length; i++)
 				{
-					// works around ModernFix issue 400
+					// ModernFix issue 400 workaround
 					HELPERS.deDupeTooltip(text, lines[i], start)
 					start++
 				}

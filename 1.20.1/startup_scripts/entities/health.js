@@ -1,4 +1,4 @@
-// requires EntityJS
+// require EntityJS
 
 (() =>
 {

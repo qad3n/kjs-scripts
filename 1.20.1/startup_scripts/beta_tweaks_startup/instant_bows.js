@@ -1,4 +1,4 @@
-// pairs with bow_tweaks.js
+// pair with bow_tweaks.js
 
 (() =>
 {

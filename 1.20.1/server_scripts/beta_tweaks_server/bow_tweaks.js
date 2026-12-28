@@ -1,4 +1,4 @@
-// requires RangedJS and math.js
+// require RangedJS and math.js
 
 (() =>
 {
